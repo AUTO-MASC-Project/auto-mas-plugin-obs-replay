@@ -1,5 +1,9 @@
 {
   "name": "@auto-mas/auto-mas-plugin-obs-replay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AUTO-MASC-Project/auto-mas-plugin-obs-replay.git"
+  },
   "version": "0.1.3",
   "license": "AGPL-3.0-only",
   "type": "module",
