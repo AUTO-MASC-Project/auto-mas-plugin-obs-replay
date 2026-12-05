@@ -17,7 +17,7 @@ __metadata:
     typescript: "npm:6.0.2"
     ws: "npm:8.23.0"
   peerDependencies:
-    "@auto-mas/plugin-sdk": 0.1.0
+    "@auto-mas/plugin-sdk": ~0.1.0
   languageName: unknown
   linkType: soft
 
