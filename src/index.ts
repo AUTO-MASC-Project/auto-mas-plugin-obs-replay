@@ -2,7 +2,7 @@ import { isAbsolute } from 'node:path'
 import type { Context } from 'cordis'
 import { replayBufferActive, saveReplayBuffer } from './lib/obs-replay.ts'
 import { archiveReplay, replayReference } from '@auto-mas/plugin-sdk/server/replay-artifacts'
-import { store, ui, type Feature, type FeatureRuntime } from '@auto-mas/plugin-sdk/server/features'
+import { database, ui, type Feature, type FeatureRuntime } from '@auto-mas/plugin-sdk/server/features'
 import { Schema } from '@auto-mas/plugin-sdk/server/schema'
 
 const Config = Schema.object({
@@ -19,16 +19,22 @@ export default function createFeature({ dataDir, publish }: FeatureRuntime): Fea
   return {
     id: 'obs-replay', name: 'OBS 失败回放', description: '从本机 OBS 保存失败任务的重放缓冲区，并附到运行历史。',
     component: {
-      Config, inject: ['mas.storage-core', 'mas.runner', 'mas.ui'], apply(ctx: Context, config: ReturnType<typeof Config>) {
-        const data = store(ctx)
+      Config, inject: ['mas.database', 'mas.runner', 'mas.ui'], apply(ctx: Context, config: ReturnType<typeof Config>) {
+        const data = database(ctx)
         const lifecycle = new AbortController()
         const logger = ctx.logger('obs-replay')
         let pending: Promise<void> | undefined
         let lastResult = '尚未尝试'
         const configured = () => !!config.password && isAbsolute(config.outputDirectory)
         const report = (message: string) => { lastResult = message; publish() }
-        ctx.on('mas/run-finished', run => {
-          if (run.status !== 'error' || lifecycle.signal.aborted || replayReference(data, run.id)) return
+        ctx.on('mas/run-finished', async run => {
+          if (run.status !== 'error' || lifecycle.signal.aborted) return
+          try {
+            if (await replayReference(data, run.id) || lifecycle.signal.aborted) return
+          } catch (error) {
+            logger.warn('无法读取运行 %s 的回放记录：%s', run.id, error instanceof Error ? error.message : String(error))
+            return
+          }
           if (!configured()) {
             report('请设置本机 OBS WebSocket 密码和回放目录')
             return
