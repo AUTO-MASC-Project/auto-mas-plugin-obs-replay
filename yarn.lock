@@ -9,7 +9,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@auto-mas/auto-mas-plugin-obs-replay@workspace:."
   dependencies:
-    "@auto-mas/plugin-sdk": "npm:0.1.0"
+    "@auto-mas/plugin-sdk": "npm:0.2.0"
     "@types/node": "npm:24.19.2"
     "@types/ws": "npm:8.18.2"
     cordis: "npm:4.0.0-rc.13"
@@ -25,18 +25,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@auto-mas/plugin-sdk@npm:0.1.0":
-  version: 0.1.0
-  resolution: "@auto-mas/plugin-sdk@npm:0.1.0"
+"@auto-mas/plugin-sdk@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@auto-mas/plugin-sdk@npm:0.2.0"
   dependencies:
     tar: "npm:7.5.23"
   peerDependencies:
-    "@element-plus/icons-vue": 2.3.2
+    "@element-plus/icons-vue": ~2.3.2
     cordis: 4.0.0-rc.13
-    element-plus: 2.14.8
-    monaco-editor: 0.58.0
-    schemastery: 3.18.0
-    vue: 3.5.46
+    element-plus: ~2.14.8
+    monaco-editor: ~0.58.0
+    schemastery: ~3.18.0
+    vue: ~3.5.46
   peerDependenciesMeta:
     "@element-plus/icons-vue":
       optional: true
@@ -46,7 +46,7 @@ __metadata:
       optional: true
     vue:
       optional: true
-  checksum: 10c0/cdb08f259e24aa9b9c8c0d709298200648b9a1b8a42c1fd60bf7241c8a37ad58b190b67c315e78593a7d5379eef3ac1fb4b30fe5290b5b73122a0e1937c287cb
+  checksum: 10c0/7553dde5c62bdcc8b7b89dccbacd7e014a43af5aeae6176569fc63c4b504ddce62aefcbccf438d1f74c2f5c5675670eada75d54c9d64de5596a3de8882093ec9
   languageName: node
   linkType: hard
 
