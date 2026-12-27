@@ -30,7 +30,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "AUTO-MAS OBS failure replay capture",
+  "description": "MASzuran OBS failure replay capture",
   "mas": {
     "hidden": false,
     "category": "utility",
