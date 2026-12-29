@@ -30,7 +30,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "MASzuran OBS failure replay capture",
+  "description": "MASuzuran OBS failure replay capture",
   "mas": {
     "hidden": false,
     "category": "utility",
