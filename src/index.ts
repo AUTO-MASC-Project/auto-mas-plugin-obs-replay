@@ -36,6 +36,7 @@ export default function createFeature({ dataDir, publish }: FeatureRuntime): Fea
             return
           }
           if (!configured()) {
+            logger.debug('没有设置 OBS 密码或回放目录，不保存运行 %s 的回放', run.id)
             report('请设置本机 OBS WebSocket 密码和回放目录')
             return
           }
@@ -47,7 +48,10 @@ export default function createFeature({ dataDir, publish }: FeatureRuntime): Fea
           const signal = AbortSignal.any([lifecycle.signal, AbortSignal.timeout(45_000)])
           pending = saveReplayBuffer(config, signal).then(saved => archiveReplay(data, dataDir, config.outputDirectory, run.id, saved, {
             file: config.maxFileMiB * MiB, total: config.maxArchiveMiB * MiB,
-          }, signal)).then(() => report('回放已归档')).catch(error => {
+          }, signal)).then(() => {
+            logger.info('运行 %s 的回放已归档', run.id)
+            report('回放已归档')
+          }).catch(error => {
             if (lifecycle.signal.aborted) return
             const message = error instanceof Error ? error.message : String(error)
             logger.warn('运行 %s 的回放未能保存：%s', run.id, message)
